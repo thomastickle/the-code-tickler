@@ -7,7 +7,7 @@ import {
   type Project,
   projectBySlug,
   relatedWritingForProject,
-  visibleProjectStack,
+  visibleProjectStackItems,
 } from '../../portfolio-data'
 
 const placeholderDate = 'Placeholder'
@@ -25,7 +25,7 @@ export class ProjectDetail {
     initialValue: this.route.snapshot.paramMap.get('slug'),
   })
 
-  protected readonly visibleProjectStack = visibleProjectStack
+  protected readonly visibleProjectStackItems = visibleProjectStackItems
   protected readonly project = computed(() => projectBySlug(this.slug()))
   protected readonly relatedWriting = computed(() => {
     const project = this.project()

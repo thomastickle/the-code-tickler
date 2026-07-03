@@ -70,6 +70,20 @@ describe('Projects', () => {
     expect(activeSection?.textContent).toContain('Cloudflare Pages')
   })
 
+  it('renders official technology icons in project stack chips', () => {
+    const stackIcons = Array.from(
+      compiled.querySelectorAll<HTMLImageElement>('.project-stack-chip .project-stack-icon'),
+    )
+
+    expect(stackIcons.map((icon) => icon.getAttribute('src'))).toEqual([
+      '/tech-icons/angular.svg',
+      '/tech-icons/primeng.svg',
+      '/tech-icons/tailwind-css.svg',
+      '/tech-icons/cloudflare-pages.svg',
+    ])
+    expect(stackIcons.every((icon) => icon.getAttribute('alt') === '')).toBe(true)
+  })
+
   it('does not render placeholder project content', () => {
     expect(compiled.textContent).not.toContain('Developer Tooling Showcase')
     expect(compiled.textContent).not.toContain('Production System Story')

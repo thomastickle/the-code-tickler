@@ -95,6 +95,7 @@ This directory contains the Angular frontend for The Code Tickler portfolio site
 - Treat `../docs/frontend/design/projects.md` as the source of truth for the projects index and project detail route.
 - Keep project and project-detail surfaces native and glass-styled through shared `site-*` primitives. Avoid PrimeNG card/tag/button DOM on these route surfaces unless a future decision explicitly reverses this.
 - Keep the projects index and detail route honest to `portfolio-data.ts`; do not add mock project cards or invented detail content from reference art.
+- Local technology logo SVGs are acceptable production assets for real project stack chips. Keep stack chip labels visible and icons decorative.
 
 ## Accessibility And Assets
 

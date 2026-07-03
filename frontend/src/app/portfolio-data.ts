@@ -22,6 +22,11 @@ export interface Project {
   links: LinkItem[]
 }
 
+export interface ProjectStackItem {
+  label: string
+  iconSrc?: string
+}
+
 export interface ProjectSectionSummary {
   id: ProjectSection
   title: string
@@ -140,7 +145,20 @@ export const projectSections: ProjectSectionSummary[] = [
   },
 ]
 
+const projectStackIconSrc: Partial<Record<string, string>> = {
+  Angular: '/tech-icons/angular.svg',
+  PrimeNG: '/tech-icons/primeng.svg',
+  'Tailwind CSS': '/tech-icons/tailwind-css.svg',
+  'Cloudflare Pages': '/tech-icons/cloudflare-pages.svg',
+}
+
 export const visibleProjectStack = (project: Project): string[] => project.stack.slice(0, 4)
+
+export const visibleProjectStackItems = (project: Project): ProjectStackItem[] =>
+  visibleProjectStack(project).map((label) => ({
+    label,
+    iconSrc: projectStackIconSrc[label],
+  }))
 
 export const projectBySlug = (slug: string | null | undefined): Project | undefined =>
   projects.find((project) => project.slug === slug)

@@ -5,7 +5,7 @@
 - `sample_&_raw_assets/Second Pass/overall_look/Projects.png` is the current visual reference for `/projects`.
 - Recreate the project-dashboard feel with live Angular templates and CSS, not as a screenshot background.
 - Use the established contact/writing language: near-black navy background, dark glass panels, blue/violet/purple accents, PrimeIcons, and restrained light-mode variants.
-- Keep production app assets limited to brandmarks unless a future art pass explicitly promotes page artwork.
+- Keep production app assets limited to brandmarks and app-used technology logo SVGs unless a future art pass explicitly promotes page artwork.
 
 ## Content Direction
 
@@ -19,7 +19,7 @@
 - Desktop:
   - Hero area with eyebrow, large gradient title, summary copy, and a vertical unboxed stat stack. Each stat row uses three columns: icon, number, then short label.
   - Group projects by Active, Maintained, and Legacy sections.
-  - Use dense glass cards for listed projects with icon, status/section label, summary, optional impact, stack tags, links, and detail cue.
+  - Use dense glass cards for listed projects with icon, status/section label, summary, optional impact, stack tags with technology logos, links, and detail cue.
 - Tablet/mobile:
   - Stack the hero and keep the stat group as vertical rows so the title area does not compete with card-like metric blocks.
   - Project sections and cards become single-column.
@@ -37,6 +37,7 @@
 - Use native Angular markup and the shared primitives in `frontend/src/styles.css` for cards, chips, buttons, panels, and hero treatments. Avoid PrimeNG generated DOM on projects/detail surfaces where it fights the native glass look.
 - Keep page CSS focused on route-specific layout and sizing. Push reusable look-and-feel into the highest reasonable shared CSS layer.
 - Keep class names page-prefixed for route-specific layout (`projects-*`, `project-*`) and use global `site-*` classes for shared visual primitives.
+- Technology stack chips may use local production SVGs under `frontend/src/assets/tech-icons/` for real stack values only; keep the text label visible and treat icons as decorative.
 - PrimeIcons are acceptable for project-page content icons.
 - External source links must stop event propagation so they do not also trigger project-card navigation.
 - Treat writing entries with `date: 'Placeholder'` as unpublished for project-detail related-writing panels.
