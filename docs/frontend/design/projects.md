@@ -38,6 +38,7 @@
 - Keep page CSS focused on route-specific layout and sizing. Push reusable look-and-feel into the highest reasonable shared CSS layer.
 - Keep class names page-prefixed for route-specific layout (`projects-*`, `project-*`) and use global `site-*` classes for shared visual primitives.
 - Technology stack chips may use local production SVGs under `frontend/src/assets/tech-icons/` for real stack values only; keep the text label visible and treat icons as decorative.
+- Current mapped stack logos are Angular, TypeScript, PrimeNG, Tailwind CSS, and Cloudflare Pages.
 - PrimeIcons are acceptable for project-page content icons.
 - External source links must stop event propagation so they do not also trigger project-card navigation.
 - Treat writing entries with `date: 'Placeholder'` as unpublished for project-detail related-writing panels.

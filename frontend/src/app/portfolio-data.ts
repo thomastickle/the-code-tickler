@@ -90,7 +90,7 @@ export const projects: Project[] = [
         'The project detail view is the first step toward making each project card more useful than a summary tile. Over time, each project can gather deeper writeups, decisions, related articles, source links, and notes about what changed after launch.',
       ],
     },
-    stack: ['Angular', 'PrimeNG', 'Tailwind CSS', 'Cloudflare Pages'],
+    stack: ['Angular', 'TypeScript', 'PrimeNG', 'Tailwind CSS', 'Cloudflare Pages'],
     links: [
       {
         label: 'Source',
@@ -147,12 +147,13 @@ export const projectSections: ProjectSectionSummary[] = [
 
 const projectStackIconSrc: Partial<Record<string, string>> = {
   Angular: '/tech-icons/angular.svg',
+  TypeScript: '/tech-icons/typescript.svg',
   PrimeNG: '/tech-icons/primeng.svg',
   'Tailwind CSS': '/tech-icons/tailwind-css.svg',
   'Cloudflare Pages': '/tech-icons/cloudflare-pages.svg',
 }
 
-export const visibleProjectStack = (project: Project): string[] => project.stack.slice(0, 4)
+export const visibleProjectStack = (project: Project): string[] => project.stack.slice(0, 5)
 
 export const visibleProjectStackItems = (project: Project): ProjectStackItem[] =>
   visibleProjectStack(project).map((label) => ({

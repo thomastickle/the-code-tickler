@@ -65,6 +65,7 @@ describe('Projects', () => {
     expect(activeSection?.textContent).toContain('The Code Tickler')
     expect(activeSection?.textContent).not.toContain('In progress')
     expect(activeSection?.textContent).toContain('Angular')
+    expect(activeSection?.textContent).toContain('TypeScript')
     expect(activeSection?.textContent).toContain('PrimeNG')
     expect(activeSection?.textContent).toContain('Tailwind CSS')
     expect(activeSection?.textContent).toContain('Cloudflare Pages')
@@ -77,6 +78,7 @@ describe('Projects', () => {
 
     expect(stackIcons.map((icon) => icon.getAttribute('src'))).toEqual([
       '/tech-icons/angular.svg',
+      '/tech-icons/typescript.svg',
       '/tech-icons/primeng.svg',
       '/tech-icons/tailwind-css.svg',
       '/tech-icons/cloudflare-pages.svg',
