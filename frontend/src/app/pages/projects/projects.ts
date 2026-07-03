@@ -1,7 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core'
 import { Router } from '@angular/router'
 
-import { type Project, projectSections, projects, visibleProjectStack } from '../../portfolio-data'
+import {
+  type Project,
+  projectSections,
+  projects,
+  visibleProjectStack,
+  visibleProjectStackItems,
+} from '../../portfolio-data'
 
 interface ProjectStat {
   label: string
@@ -18,6 +24,7 @@ interface ProjectStat {
 export class Projects {
   private readonly router = inject(Router)
   protected readonly visibleProjectStack = visibleProjectStack
+  protected readonly visibleProjectStackItems = visibleProjectStackItems
   protected readonly projectSections = computed(() =>
     projectSections.map((section) => ({
       ...section,

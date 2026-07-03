@@ -48,6 +48,16 @@ describe('ProjectDetail', () => {
     expect(element.textContent).toContain('What this project is')
     expect(element.textContent).toContain('The Code Tickler is the working home')
     expect(element.textContent).toContain('Project stack')
+    expect(
+      Array.from(element.querySelectorAll<HTMLImageElement>('.project-stack-icon')).map((icon) =>
+        icon.getAttribute('src'),
+      ),
+    ).toEqual([
+      '/tech-icons/angular.svg',
+      '/tech-icons/primeng.svg',
+      '/tech-icons/tailwind-css.svg',
+      '/tech-icons/cloudflare-pages.svg',
+    ])
     expect(sourceLink?.getAttribute('href')).toBe(
       'https://github.com/thomastickle/the-code-tickler',
     )

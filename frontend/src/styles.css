@@ -328,6 +328,17 @@ svg {
   line-height: 1;
 }
 
+.project-stack-chip {
+  gap: 0.38rem;
+}
+
+.project-stack-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
 .site-action-link,
 .site-back-link {
   display: inline-flex;

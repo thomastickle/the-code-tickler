@@ -18,8 +18,13 @@
         <aside class="project-stack-panel site-panel" aria-labelledby="project-stack-heading">
           <h2 id="project-stack-heading" class="site-section-kicker">Project stack</h2>
           <div class="project-stack" aria-label="Project stack">
-            @for (tech of visibleProjectStack(project); track tech) {
-              <span class="site-chip">{{ tech }}</span>
+            @for (tech of visibleProjectStackItems(project); track tech.label) {
+              <span class="project-stack-chip site-chip">
+                @if (tech.iconSrc) {
+                  <img class="project-stack-icon" [src]="tech.iconSrc" alt="" aria-hidden="true" />
+                }
+                <span>{{ tech.label }}</span>
+              </span>
             }
           </div>
 

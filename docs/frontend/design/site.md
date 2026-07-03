@@ -19,7 +19,7 @@ The detailed menubar direction lives in `docs/frontend/design/menubar.md`. It es
 The detailed contact-page direction lives in `docs/frontend/design/contact.md`. It extends the menubar language into the first page body: near-black navy background, CSS-native subtle star/noise texture and retro grid lines inside contained visuals, glass panels, blue/violet/purple accents, and honest frontend-only form behavior until a backend exists.
 
 #### Projects
-The detailed projects-page direction lives in `docs/frontend/design/projects.md`. It adapts the current contact/writing language into a project dashboard and native detail route: shared `site-*` glass primitives, real project data only, honest empty states, compact stack tags, and no promoted non-brandmark artwork.
+The detailed projects-page direction lives in `docs/frontend/design/projects.md`. It adapts the current contact/writing language into a project dashboard and native detail route: shared `site-*` glass primitives, real project data only, honest empty states, compact stack tags with app-used technology logos, and no promoted page artwork.
 
 #### Writing
 The detailed writing-page direction lives in `docs/frontend/design/writing.md`. It adapts the contact language into an engineering-notes page: desktop topic rail, planned-note previews, compact field-note rows, and a visual-only subscribe panel until a backend exists.
