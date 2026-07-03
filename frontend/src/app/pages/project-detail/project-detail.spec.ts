@@ -54,6 +54,7 @@ describe('ProjectDetail', () => {
       ),
     ).toEqual([
       '/tech-icons/angular.svg',
+      '/tech-icons/typescript.svg',
       '/tech-icons/primeng.svg',
       '/tech-icons/tailwind-css.svg',
       '/tech-icons/cloudflare-pages.svg',
