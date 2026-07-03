@@ -30,7 +30,7 @@ This repository contains The Code Tickler portfolio frontend. It is an Angular 2
 - For non-trivial work, use a planning phase before implementation. The plan should be decision-complete enough to hand to the main thread or a subagent.
 - Implementation work should happen on isolated git state: main-thread work uses a dedicated branch, while delegated subagent work uses its own worktree with a dedicated branch. If the current branch is `main` or `development`, create that branch or worktree before starting implementation.
 - After the first coherent implementation pass, commit the work, push the branch, and open a draft PR. Treat that draft PR as the active review and iteration surface.
-- Keep PRs in draft by default unless the user explicitly asks for a ready PR or the work has already been accepted as complete.
+- Keep PRs in draft by default unless the user explicitly asks for a ready PR or the work has already been accepted as complete. Treat user phrases such as "Ready for merge.", "Finalize PR.", or "Looks good." as acceptance signals: convert the active draft PR to ready for review.
 - When the user requests corrections or tweaks after inspecting the result, make each update as a new commit on the existing PR branch instead of amending or holding changes locally.
 - For UI-impacting work, keep or start a local preview environment when practical and report its URL/port alongside the draft PR.
 
