@@ -34,6 +34,8 @@ This repository contains The Code Tickler portfolio frontend. It is an Angular 2
 - Keep PRs in draft by default unless the user explicitly asks for a ready PR or the work has already been accepted as complete. Treat user phrases such as "Ready for merge.", "Finalize PR.", or "Looks good." as acceptance signals: convert the active draft PR to ready for review.
 - When the user requests corrections or tweaks after inspecting the result, make each update as a new commit on the existing PR branch instead of amending or holding changes locally.
 - For UI-impacting work, keep or start a local preview environment when practical and report its URL/port alongside the draft PR.
+- For visible frontend changes, capture before/after screenshots when practical and include them in the PR notes or follow-up comments. Do not commit screenshot files to normal source branches.
+- Do not upload screenshots for private or sensitive work to external image hosts for inline markdown. Use manual GitHub attachments or GitHub Actions artifacts until GitHub-native attachment upload is available through trusted tooling. External hosted images are acceptable only for public or explicitly low-sensitivity work, with unlisted object paths and cleanup.
 
 ## Verification
 
