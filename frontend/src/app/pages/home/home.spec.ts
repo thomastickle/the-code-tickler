@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { Router, provideRouter } from '@angular/router'
 
 import { Home } from './home'
 
@@ -10,7 +9,6 @@ describe('Home', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Home],
-      providers: [provideRouter([])],
     }).compileComponents()
 
     fixture = TestBed.createComponent(Home)
@@ -22,28 +20,33 @@ describe('Home', () => {
     expect(component).toBeTruthy()
   })
 
-  it('uses the shared site frame for primary page sections', () => {
+  it('renders the simplified home title', () => {
     fixture.detectChanges()
 
     const element: HTMLElement = fixture.nativeElement
 
-    expect(element.querySelectorAll('.site-frame').length).toBeGreaterThanOrEqual(4)
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe(
+      'Practical Engineering for Real-World Software.',
+    )
   })
 
-  it('opens the featured project detail from the project card', () => {
-    const router = TestBed.inject(Router)
-    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true)
-
+  it('renders the introduction copy without a hero image or cards', () => {
     fixture.detectChanges()
 
     const element: HTMLElement = fixture.nativeElement
-    const projectCard = element.querySelector(
-      '[aria-label="Open project details for The Code Tickler"]',
+    const normalizedText = element.textContent?.replace(/\s+/g, ' ').trim()
+
+    expect(normalizedText).toContain(
+      'The Code Tickler is my place for software projects, technical notes, and a clearer view of how I approach systems',
     )
-
-    projectCard?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-
-    expect(projectCard?.getAttribute('role')).toBe('link')
-    expect(navigateSpy).toHaveBeenCalledWith(['/projects', 'the-code-tickler'])
+    expect(normalizedText).toContain('I’m Thomas Tickle — a software engineer and technical lead')
+    expect(normalizedText).toContain('This site is not meant to be a resume pasted onto the web.')
+    expect(normalizedText).toContain(
+      'Right now, I’m using this space to collect the projects I’m building',
+    )
+    expect(element.querySelector('.home-intro')).not.toBeNull()
+    expect(element.querySelector('img')).toBeNull()
+    expect(element.querySelector('p-card')).toBeNull()
+    expect(element.querySelector('[aria-label^="Open project details"]')).toBeNull()
   })
 })
