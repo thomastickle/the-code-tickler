@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
 
-import { AutoGradientTitle } from '../../components/auto-gradient-title/auto-gradient-title'
+import { AutoGradientTitle } from '../../components/auto-gradient-title'
 
 @Component({
   selector: 'app-home',

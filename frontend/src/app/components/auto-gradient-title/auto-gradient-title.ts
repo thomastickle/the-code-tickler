@@ -67,7 +67,7 @@ export const splitGradientTitle = (
 }
 
 @Component({
-  selector: 'app-auto-gradient-title',
+  selector: 'auto-gradient-title',
   templateUrl: './auto-gradient-title.html',
   styleUrl: './auto-gradient-title.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

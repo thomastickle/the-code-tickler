@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { RouterLink } from '@angular/router'
 
-import { AutoGradientTitle } from '../../components/auto-gradient-title/auto-gradient-title'
+import { AutoGradientTitle } from '../../components/auto-gradient-title'
 
 type ContactTopicId =
   | 'modernization'

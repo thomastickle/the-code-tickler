@@ -2,8 +2,8 @@
 
 ## Visual Target
 
-- Use `docs/frontend/design/site.md` as the shared theme, shell, eyebrow, and route
-  hero title baseline. This document only records writing-page refinements.
+- Use `docs/frontend/design/site.md` as the shared theme, shell, eyebrow, and
+  `AutoGradientTitle` baseline. This document only records writing-page refinements.
 - `sample_&_raw_assets/Second Pass/overall_look/Writing.png` is the current visual reference for `/writing`.
 - Recreate the composition with live Angular templates and CSS, not as a screenshot background.
 - The page shares the near-black navy site background and the menubar/contact visual language.
