@@ -16,7 +16,8 @@
 
 ## Layout
 
-- Use the shared `site-frame`, `site-hero-title`, and `site-gradient-text` primitives where they fit.
+- Use the same `site-page` and `site-shell` structure as the other redesigned routes so page margins align.
+- Use the shared `site-hero-title` and `site-gradient-text` primitives where they fit.
 - Eyebrows elsewhere on the site should be colored text only, never boxed.
 - Keep route-specific CSS focused on spacing, title sizing, and readable text measure.
 - Preserve responsive behavior down to a 320px viewport.
