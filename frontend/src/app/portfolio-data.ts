@@ -15,11 +15,16 @@ export interface Project {
   impact?: string
   detail: {
     blurb: string[]
-    highlights: string[]
-    ownershipNotes: string[]
+    highlights?: string[]
+    ownershipNotes?: string[]
   }
   stack: string[]
   links: LinkItem[]
+}
+
+export interface ProjectStackItem {
+  label: string
+  iconSrc?: string
 }
 
 export interface ProjectSectionSummary {
@@ -84,19 +89,8 @@ export const projects: Project[] = [
         'This site is also a useful proving ground. The frontend, content model, routing, visual system, and deployment path all live in one Angular codebase, which makes it easier to try ideas quickly while still treating the work like a maintainable product.',
         'The project detail view is the first step toward making each project card more useful than a summary tile. Over time, each project can gather deeper writeups, decisions, related articles, source links, and notes about what changed after launch.',
       ],
-      highlights: [
-        'Angular standalone components with lazy-loaded routes',
-        'PrimeNG surfaces styled with Tailwind utility classes and token-backed colors',
-        'Cloudflare Pages-oriented static deployment',
-        'Shared portfolio data that can grow into richer project records',
-      ],
-      ownershipNotes: [
-        'Keep the project list honest by separating active, maintained, and legacy work.',
-        'Use project detail pages for context that does not fit cleanly on summary cards.',
-        'Tie writing back to the project that prompted it so articles feel connected to real work.',
-      ],
     },
-    stack: ['Angular', 'PrimeNG', 'Tailwind CSS', 'Cloudflare Pages'],
+    stack: ['Angular', 'TypeScript', 'PrimeNG', 'Tailwind CSS', 'Cloudflare Pages'],
     links: [
       {
         label: 'Source',
@@ -151,7 +145,21 @@ export const projectSections: ProjectSectionSummary[] = [
   },
 ]
 
-export const visibleProjectStack = (project: Project): string[] => project.stack.slice(0, 4)
+const projectStackIconSrc: Partial<Record<string, string>> = {
+  Angular: '/tech-icons/angular.svg',
+  TypeScript: '/tech-icons/typescript.svg',
+  PrimeNG: '/tech-icons/primeng.svg',
+  'Tailwind CSS': '/tech-icons/tailwind-css.svg',
+  'Cloudflare Pages': '/tech-icons/cloudflare-pages.svg',
+}
+
+export const visibleProjectStack = (project: Project): string[] => project.stack.slice(0, 5)
+
+export const visibleProjectStackItems = (project: Project): ProjectStackItem[] =>
+  visibleProjectStack(project).map((label) => ({
+    label,
+    iconSrc: projectStackIconSrc[label],
+  }))
 
 export const projectBySlug = (slug: string | null | undefined): Project | undefined =>
   projects.find((project) => project.slug === slug)

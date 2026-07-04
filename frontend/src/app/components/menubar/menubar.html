@@ -1,73 +1,55 @@
-<header class="site-shell-bar sticky top-0 z-20">
-  <div class="site-shell-inner site-frame grid items-center gap-4 py-3">
-    <div class="brandmark-menu-root">
-      <button
-        type="button"
-        class="brandmark-trigger"
-        (click)="toggleNavigation()"
-        [attr.aria-expanded]="menuOpen()"
-        aria-controls="brandmark-navigation"
-        aria-label="Toggle navigation menu"
-      >
-        <img
-          src="brand-mark-1x.png"
-          srcset="brand-mark-1x.png 1x, brand-mark-2x.png 2x, brand-mark-3x.png 3x"
-          alt=""
-          width="74"
-          height="52"
-          aria-hidden="true"
-        />
-        <span class="hidden font-black sm:inline">The Code Tickler</span>
-        <span
-          class="pi pi-chevron-down brandmark-menu-chevron hidden sm:inline"
-          aria-hidden="true"
-        ></span>
-      </button>
+<header class="menubar-shell">
+  <nav class="menubar-panel" aria-label="Primary navigation">
+    <a class="brand-link" routerLink="/" aria-label="The Code Tickler home">
+      <img
+        class="brandmark"
+        src="brandmark/brand-mark-1x.webp"
+        srcset="
+          brandmark/brand-mark-1x.webp 1x,
+          brandmark/brand-mark-2x.webp 2x,
+          brandmark/brand-mark-3x.webp 3x
+        "
+        width="74"
+        height="52"
+        alt=""
+        aria-hidden="true"
+      />
+      <span class="brand-name">The Code Tickler</span>
+    </a>
 
-      @if (menuOpen()) {
-        <section
-          id="brandmark-navigation"
-          class="brandmark-menu-popout"
-          aria-label="Primary navigation"
+    <div class="menubar-spacer" aria-hidden="true"></div>
+
+    <div class="desktop-links" aria-label="Primary pages">
+      @for (item of navItems; track item.path) {
+        <a
+          class="nav-link"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
         >
-          <nav class="grid gap-2" aria-label="Primary navigation">
-            @for (item of navItems; track item.path) {
-              <a
-                class="brandmark-menu-link"
-                [routerLink]="item.path"
-                routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-                (click)="closeNavigation()"
-              >
-                <span [class]="item.icon" aria-hidden="true"></span>
-                <span>{{ item.label }}</span>
-              </a>
-            }
-          </nav>
-        </section>
+          {{ item.label }}
+        </a>
       }
     </div>
 
-    <p class="current-page-label justify-self-center" aria-live="polite">
-      {{ currentPageLabel() }}
-    </p>
+    <button
+      type="button"
+      class="mobile-menu-button"
+      aria-label="Open navigation menu"
+      aria-controls="mobile-navigation-drawer"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      (click)="openMobileMenu()"
+    >
+      <span class="mobile-menu-icon" aria-hidden="true"></span>
+    </button>
 
-    <p-button
-      styleClass="theme-toggle"
-      class="justify-self-end"
-      (click)="toggleTheme()"
-      [attr.aria-label]="darkMode() ? 'Switch to light mode' : 'Switch to dark mode'"
-      [icon]="darkMode() ? 'pi pi-sun' : 'pi pi-moon'"
-      rounded
-      text
-    />
-  </div>
+    <app-theme-switch [checked]="darkMode()" (checkedChange)="setDarkMode($event)" />
+  </nav>
 </header>
 
-@if (menuOpen()) {
-  <div
-    class="navigation-scrim fixed inset-0 z-10"
-    aria-hidden="true"
-    (click)="closeNavigation()"
-  ></div>
-}
+<app-mobile-nav-drawer
+  [open]="mobileMenuOpen()"
+  [navItems]="navItems"
+  (openChange)="setMobileMenuOpen($event)"
+  (navigate)="closeMobileMenu()"
+/>

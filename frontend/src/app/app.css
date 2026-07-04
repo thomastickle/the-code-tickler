@@ -2,3 +2,11 @@
   display: block;
   min-height: 100dvh;
 }
+
+.app-shell {
+  min-height: 100dvh;
+}
+
+.app-main {
+  min-height: calc(100dvh - 6.5rem);
+}

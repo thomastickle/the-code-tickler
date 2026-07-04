@@ -26,7 +26,10 @@ describe('Projects', () => {
   })
 
   it('renders the compact independent-project intro', () => {
-    expect(compiled.querySelectorAll('.site-frame').length).toBeGreaterThanOrEqual(2)
+    expect(compiled.querySelector('.projects-page')).toBeTruthy()
+    expect(compiled.querySelector('.projects-hero')).toBeTruthy()
+    expect(compiled.textContent).toContain('Projects that move')
+    expect(compiled.textContent).toContain('systems forward.')
     expect(compiled.textContent).toContain(
       'A living portfolio of software I’m building, maintaining, and refining under The Code Tickler brand.',
     )
@@ -35,22 +38,59 @@ describe('Projects', () => {
     expect(compiled.textContent).not.toContain('Work samples and case-study slots')
   })
 
+  it('renders unboxed hero stats as icon, value, label rows', () => {
+    const stats = Array.from(compiled.querySelectorAll('.projects-stat-item'))
+    const firstStatParts = Array.from(stats[0]?.children ?? []).map((element) => element.className)
+
+    expect(stats).toHaveLength(3)
+    expect(compiled.querySelector('.projects-stat-card')).toBeNull()
+    expect(stats.every((stat) => !stat.classList.contains('site-card-surface'))).toBe(true)
+    expect(firstStatParts[0]).toContain('projects-stat-icon')
+    expect(firstStatParts[1]).toBe('projects-stat-value')
+    expect(firstStatParts[2]).toBe('projects-stat-label')
+    expect(stats.map((stat) => stat.textContent)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('Published projects'),
+        expect.stringContaining('Technologies shown'),
+        expect.stringContaining('Source links'),
+      ]),
+    )
+  })
+
   it('shows The Code Tickler under the active section eyebrow', () => {
-    const sections = Array.from(compiled.querySelectorAll('section'))
+    const sections = Array.from(compiled.querySelectorAll('.projects-section'))
     const activeSection = sections.find((section) => section.textContent?.includes('Active'))
 
     expect(compiled.textContent).not.toContain('Currently working on')
     expect(activeSection?.textContent).toContain('The Code Tickler')
     expect(activeSection?.textContent).not.toContain('In progress')
     expect(activeSection?.textContent).toContain('Angular')
+    expect(activeSection?.textContent).toContain('TypeScript')
     expect(activeSection?.textContent).toContain('PrimeNG')
     expect(activeSection?.textContent).toContain('Tailwind CSS')
     expect(activeSection?.textContent).toContain('Cloudflare Pages')
   })
 
+  it('renders official technology icons in project stack chips', () => {
+    const stackIcons = Array.from(
+      compiled.querySelectorAll<HTMLImageElement>('.project-stack-chip .project-stack-icon'),
+    )
+
+    expect(stackIcons.map((icon) => icon.getAttribute('src'))).toEqual([
+      '/tech-icons/angular.svg',
+      '/tech-icons/typescript.svg',
+      '/tech-icons/primeng.svg',
+      '/tech-icons/tailwind-css.svg',
+      '/tech-icons/cloudflare-pages.svg',
+    ])
+    expect(stackIcons.every((icon) => icon.getAttribute('alt') === '')).toBe(true)
+  })
+
   it('does not render placeholder project content', () => {
     expect(compiled.textContent).not.toContain('Developer Tooling Showcase')
     expect(compiled.textContent).not.toContain('Production System Story')
+    expect(compiled.textContent).not.toContain('Platform Modernization')
+    expect(compiled.textContent).not.toContain('Observability by Design')
     expect(compiled.textContent).not.toContain('Placeholder')
   })
 
@@ -82,8 +122,20 @@ describe('Projects', () => {
     expect(navigateSpy).toHaveBeenCalledWith(['/projects', 'the-code-tickler'])
   })
 
+  it('opens The Code Tickler detail from keyboard activation', () => {
+    const router = TestBed.inject(Router)
+    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true)
+    const projectCard = compiled.querySelector(
+      '[aria-label="Open project details for The Code Tickler"]',
+    )
+
+    projectCard?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+
+    expect(navigateSpy).toHaveBeenCalledWith(['/projects', 'the-code-tickler'])
+  })
+
   it('keeps empty maintained and legacy sections visible without project cards', () => {
-    const sections = Array.from(compiled.querySelectorAll('section'))
+    const sections = Array.from(compiled.querySelectorAll('.projects-section'))
     const maintainedSection = sections.find((section) =>
       section.textContent?.includes('Maintained'),
     )
@@ -95,7 +147,7 @@ describe('Projects', () => {
       'No maintained independent projects are listed yet.',
     )
     expect(legacySection?.textContent).toContain('No legacy independent projects are listed yet.')
-    expect(maintainedSection?.querySelector('p-card')).toBeNull()
-    expect(legacySection?.querySelector('p-card')).toBeNull()
+    expect(maintainedSection?.querySelector('.project-card')).toBeNull()
+    expect(legacySection?.querySelector('.project-card')).toBeNull()
   })
 })

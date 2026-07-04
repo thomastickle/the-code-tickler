@@ -1,81 +1,230 @@
 import { DOCUMENT } from '@angular/common'
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core'
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router'
-import { Button } from 'primeng/button'
-import { filter } from 'rxjs'
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  signal,
+} from '@angular/core'
+import { RouterLink, RouterLinkActive } from '@angular/router'
 
-import { type NavItem } from '../mobile-nav-drawer/mobile-nav-drawer'
+import { MobileNavDrawer, type NavItem } from '../mobile-nav-drawer/mobile-nav-drawer'
+import { ThemeSwitch } from '../theme-switch/theme-switch'
 
 const themePreferenceKey = 'the-code-tickler-theme'
+const themePreferenceVersion = 1
+const manualThemePreferenceMaxAgeMs = 182 * 24 * 60 * 60 * 1000
+
 type ThemePreference = 'dark' | 'light'
+
+interface StoredThemePreference {
+  version: typeof themePreferenceVersion
+  value: ThemePreference
+  selectedAt: number
+  lastSeenAt: number
+}
+
+interface InitialThemePreference {
+  source: 'manual' | 'system'
+  value: ThemePreference
+}
 
 @Component({
   selector: 'app-menubar',
-  imports: [Button, RouterLink, RouterLinkActive],
+  imports: [MobileNavDrawer, RouterLink, RouterLinkActive, ThemeSwitch],
   templateUrl: './menubar.html',
   styleUrl: './menubar.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Menubar {
   private readonly document = inject(DOCUMENT)
-  private readonly router = inject(Router)
-  protected readonly darkMode = signal(this.readThemePreference() !== 'light')
-  protected readonly menuOpen = signal(false)
-  protected readonly currentUrl = signal(this.router.url)
-  protected readonly navItems: readonly NavItem[] = [
-    { label: 'Home', path: '/', icon: 'pi pi-home' },
-    { label: 'About', path: '/about', icon: 'pi pi-user' },
-    { label: 'Projects', path: '/projects', icon: 'pi pi-briefcase' },
-    { label: 'Writing', path: '/writing', icon: 'pi pi-pencil' },
-    { label: 'Contact', path: '/contact', icon: 'pi pi-send' },
-  ]
-  protected readonly currentPageLabel = computed(() => {
-    const currentPath = this.currentUrl().split('?')[0].split('#')[0]
+  private readonly destroyRef = inject(DestroyRef)
+  private readonly colorSchemeQuery = this.createColorSchemeQuery()
+  private readonly initialThemePreference = this.resolveInitialThemePreference()
+  private readonly usesSystemTheme = signal(this.initialThemePreference.source === 'system')
 
-    return (
-      this.navItems.find(
-        (item) =>
-          currentPath === item.path ||
-          (item.path !== '/' && currentPath.startsWith(`${item.path}/`)),
-      )?.label ?? this.navItems[0].label
-    )
-  })
+  protected readonly darkMode = signal(this.initialThemePreference.value === 'dark')
+  protected readonly mobileMenuOpen = signal(false)
+  protected readonly navItems: readonly NavItem[] = [
+    { label: 'Projects', path: '/projects' },
+    { label: 'Writing', path: '/writing' },
+    { label: 'Contact', path: '/contact' },
+  ]
 
   constructor() {
     effect(() => {
-      const isDark = this.darkMode()
-      this.document.documentElement.classList.toggle('app-dark', isDark)
-      this.document.documentElement.classList.toggle('app-light', !isDark)
-      this.writeThemePreference(isDark ? 'dark' : 'light')
+      this.applyThemeClasses(this.darkMode())
     })
 
-    this.router.events
-      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe((event) => {
-        this.currentUrl.set(event.urlAfterRedirects)
-        this.closeNavigation()
+    if (this.colorSchemeQuery) {
+      this.colorSchemeQuery.addEventListener('change', this.handleColorSchemeChange)
+      this.destroyRef.onDestroy(() => {
+        this.colorSchemeQuery?.removeEventListener('change', this.handleColorSchemeChange)
       })
+    }
   }
 
-  protected toggleTheme(): void {
-    this.darkMode.update((value) => !value)
+  protected setDarkMode(isDark: boolean): void {
+    this.usesSystemTheme.set(false)
+    this.darkMode.set(isDark)
+    this.writeThemePreference(isDark ? 'dark' : 'light')
   }
 
-  protected toggleNavigation(): void {
-    this.menuOpen.update((value) => !value)
+  protected openMobileMenu(): void {
+    this.mobileMenuOpen.set(true)
   }
 
-  protected closeNavigation(): void {
-    this.menuOpen.set(false)
+  protected setMobileMenuOpen(open: boolean): void {
+    this.mobileMenuOpen.set(open)
+  }
+
+  protected closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false)
+  }
+
+  private readonly handleColorSchemeChange = (event: MediaQueryListEvent): void => {
+    if (this.usesSystemTheme()) {
+      this.darkMode.set(event.matches)
+    }
+  }
+
+  private applyThemeClasses(isDark: boolean): void {
+    this.document.documentElement.classList.toggle('app-dark', isDark)
+    this.document.documentElement.classList.toggle('app-light', !isDark)
+  }
+
+  private resolveInitialThemePreference(): InitialThemePreference {
+    const manualPreference = this.readThemePreference()
+
+    if (manualPreference) {
+      return {
+        source: 'manual',
+        value: manualPreference,
+      }
+    }
+
+    return {
+      source: 'system',
+      value: this.readSystemThemePreference(),
+    }
   }
 
   private readThemePreference(): ThemePreference | null {
-    const preference = this.document.defaultView?.localStorage.getItem(themePreferenceKey)
+    const storage = this.getStorage()
 
-    return preference === 'dark' || preference === 'light' ? preference : null
+    if (!storage) {
+      return null
+    }
+
+    const rawPreference = storage.getItem(themePreferenceKey)
+
+    if (!rawPreference) {
+      return null
+    }
+
+    const now = Date.now()
+
+    if (this.isThemePreference(rawPreference)) {
+      this.writeThemePreference(rawPreference, now, now)
+
+      return rawPreference
+    }
+
+    const preference = this.parseStoredThemePreference(rawPreference)
+
+    if (!preference) {
+      storage.removeItem(themePreferenceKey)
+
+      return null
+    }
+
+    if (now - preference.lastSeenAt > manualThemePreferenceMaxAgeMs) {
+      storage.removeItem(themePreferenceKey)
+
+      return null
+    }
+
+    this.writeThemePreference(preference.value, preference.selectedAt, now)
+
+    return preference.value
   }
 
-  private writeThemePreference(preference: ThemePreference): void {
-    this.document.defaultView?.localStorage.setItem(themePreferenceKey, preference)
+  private readSystemThemePreference(): ThemePreference {
+    if (!this.colorSchemeQuery) {
+      return 'dark'
+    }
+
+    return this.colorSchemeQuery.matches ? 'dark' : 'light'
+  }
+
+  private writeThemePreference(
+    preference: ThemePreference,
+    selectedAt = Date.now(),
+    lastSeenAt = selectedAt,
+  ): void {
+    const storage = this.getStorage()
+
+    if (!storage) {
+      return
+    }
+
+    const storedPreference: StoredThemePreference = {
+      version: themePreferenceVersion,
+      value: preference,
+      selectedAt,
+      lastSeenAt,
+    }
+
+    storage.setItem(themePreferenceKey, JSON.stringify(storedPreference))
+  }
+
+  private parseStoredThemePreference(rawPreference: string): StoredThemePreference | null {
+    try {
+      const preference: unknown = JSON.parse(rawPreference)
+
+      return this.isStoredThemePreference(preference) ? preference : null
+    } catch {
+      return null
+    }
+  }
+
+  private createColorSchemeQuery(): MediaQueryList | null {
+    const defaultView = this.document.defaultView
+
+    if (!defaultView?.matchMedia) {
+      return null
+    }
+
+    return defaultView.matchMedia('(prefers-color-scheme: dark)')
+  }
+
+  private getStorage(): Storage | null {
+    try {
+      return this.document.defaultView?.localStorage ?? null
+    } catch {
+      return null
+    }
+  }
+
+  private isThemePreference(value: unknown): value is ThemePreference {
+    return value === 'dark' || value === 'light'
+  }
+
+  private isStoredThemePreference(value: unknown): value is StoredThemePreference {
+    if (!value || typeof value !== 'object') {
+      return false
+    }
+
+    const preference = value as Partial<StoredThemePreference>
+
+    return (
+      preference.version === themePreferenceVersion &&
+      this.isThemePreference(preference.value) &&
+      typeof preference.selectedAt === 'number' &&
+      Number.isFinite(preference.selectedAt) &&
+      typeof preference.lastSeenAt === 'number' &&
+      Number.isFinite(preference.lastSeenAt)
+    )
   }
 }
