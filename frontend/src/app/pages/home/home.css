@@ -9,16 +9,15 @@
 }
 
 .home-title-band {
-  max-width: 72rem;
+  width: 100%;
 }
 
 .home-title {
-  max-width: min(100%, 45rem);
-  margin-top: 0;
+  --auto-gradient-title-max-width: 100%;
 }
 
 .home-intro {
-  max-width: 58rem;
+  max-width: none;
   color: var(--site-muted);
   font-size: clamp(1.08rem, 1.45vw, 1.28rem);
   line-height: 1.8;

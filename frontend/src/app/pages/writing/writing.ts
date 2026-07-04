@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core'
 
+import { AutoGradientTitle } from '../../components/auto-gradient-title/auto-gradient-title'
+
 interface WritingTopic {
   title: string
   summary: string
@@ -32,6 +34,7 @@ interface FieldNote {
 
 @Component({
   selector: 'app-writing',
+  imports: [AutoGradientTitle],
   templateUrl: './writing.html',
   styleUrl: './writing.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

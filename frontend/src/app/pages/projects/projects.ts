@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core'
 import { Router } from '@angular/router'
 
+import { AutoGradientTitle } from '../../components/auto-gradient-title/auto-gradient-title'
 import {
   type Project,
   projectSections,
@@ -17,6 +18,7 @@ interface ProjectStat {
 
 @Component({
   selector: 'app-projects',
+  imports: [AutoGradientTitle],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -17,9 +17,9 @@
 }
 
 .projects-title {
-  max-width: min(100%, 45rem);
-  font-size: clamp(2.55rem, 4.2vw, 4.65rem);
-  line-height: 1.04;
+  --auto-gradient-title-max-width: min(100%, 45rem);
+  --auto-gradient-title-font-size: clamp(2.55rem, 4.2vw, 4.65rem);
+  --auto-gradient-title-line-height: 1.04;
 }
 
 .projects-stat-grid {
@@ -203,7 +203,7 @@
 
 @media (max-width: 430px) {
   .projects-title {
-    font-size: clamp(2.35rem, 16vw, 3.2rem);
+    --auto-gradient-title-font-size: clamp(2.35rem, 16vw, 3.2rem);
   }
 
   .projects-section,
