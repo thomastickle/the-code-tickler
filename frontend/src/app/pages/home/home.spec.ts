@@ -35,6 +35,16 @@ describe('Home', () => {
     expect(element.querySelector('.home-title-band .site-eyebrow')).toBeNull()
   })
 
+  it('uses the shared page shell for route margins', () => {
+    fixture.detectChanges()
+
+    const element: HTMLElement = fixture.nativeElement
+
+    expect(element.querySelector('.home-page.site-page')).not.toBeNull()
+    expect(element.querySelector('.home-shell.site-shell')).not.toBeNull()
+    expect(element.querySelector('.home-page.site-frame')).toBeNull()
+  })
+
   it('renders the introduction copy without a hero image or cards', () => {
     fixture.detectChanges()
 
