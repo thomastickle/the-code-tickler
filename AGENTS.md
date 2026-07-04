@@ -34,6 +34,7 @@ This repository contains The Code Tickler portfolio frontend. It is an Angular 2
 - Keep PRs in draft by default unless the user explicitly asks for a ready PR or the work has already been accepted as complete. Treat user phrases such as "Ready for merge.", "Finalize PR.", or "Looks good." as acceptance signals: convert the active draft PR to ready for review.
 - When the user requests corrections or tweaks after inspecting the result, make each update as a new commit on the existing PR branch instead of amending or holding changes locally.
 - For UI-impacting work, keep or start a local preview environment when practical and report its URL/port alongside the draft PR.
+- Agents and subagents starting `ng serve` to show their work should use ports `4300`-`4399`, trying the likely first available port in that range before falling back elsewhere.
 
 ## Verification
 
