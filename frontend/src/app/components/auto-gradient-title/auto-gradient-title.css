@@ -1,6 +1,11 @@
 :host {
+  --auto-gradient-title-default-max-width: min(54vw, 67.2rem);
+
   display: block;
-  max-width: min(100%, var(--auto-gradient-title-max-width, 45rem));
+  max-width: min(
+    100%,
+    var(--auto-gradient-title-max-width, var(--auto-gradient-title-default-max-width))
+  );
   margin-block-start: clamp(1.1rem, 2vw, 1.55rem);
 }
 

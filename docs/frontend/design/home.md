@@ -20,8 +20,9 @@
 ## Layout
 
 - Use the same `site-page` and `site-shell` structure as the other redesigned routes so page margins align.
-- Let the home title and intro copy use the available shell width because the page does not have side content competing for space.
-- Let hero titles on other pages take up to roughly 60% of the available page width on larger screens when they are not already inside a narrower layout column. On smaller screens, titles can use the full available width.
+- Keep the home shell's top spacing aligned with the other redesigned route heroes; do not add a large hero-image-style gap below the menubar.
+- Let body copy use the available page layout width unless another page element explicitly constrains it.
+- Route hero titles should take up to roughly 60% of the shared site shell on larger screens before wrapping. If a route layout constrains the title more tightly, the title should wrap at that narrower available width. On smaller screens, titles can use the full available width.
 - Use the shared `site-hero-title` and `site-gradient-text` primitives through `app-auto-gradient-title` for route hero headings.
 - Eyebrows elsewhere on the site should be colored text only, never boxed.
 - Keep route-specific CSS focused on spacing, title sizing, and readable text measure.
