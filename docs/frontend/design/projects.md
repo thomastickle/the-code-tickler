@@ -2,6 +2,8 @@
 
 ## Visual Target
 
+- Use `docs/frontend/design/site.md` as the shared theme, shell, eyebrow, and route
+  hero title baseline. This document only records projects-page refinements.
 - `sample_&_raw_assets/Second Pass/overall_look/Projects.png` is the current visual reference for `/projects`.
 - Recreate the project-dashboard feel with live Angular templates and CSS, not as a screenshot background.
 - Use the established contact/writing language: near-black navy background, dark glass panels, blue/violet/purple accents, PrimeIcons, and restrained light-mode variants.
