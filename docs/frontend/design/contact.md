@@ -2,6 +2,8 @@
 
 ## Visual Target
 
+- Use `docs/frontend/design/site.md` as the shared theme, shell, eyebrow, and route
+  hero title baseline. This document only records contact-page refinements.
 - `sample_&_raw_assets/Second Pass/overall_look/Contact.png` is the current visual reference for `/contact`.
 - Recreate the composition with live HTML/CSS, not by using the mockup image as a background.
 - The page is dark-first and inherits the shared near-black navy site background. Do not add a page-wide background image.
