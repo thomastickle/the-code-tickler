@@ -13,9 +13,8 @@
 }
 
 .home-title {
-  max-width: 16ch;
-  font-size: clamp(3.35rem, 8.3vw, 7.15rem);
-  line-height: 0.98;
+  max-width: min(100%, 45rem);
+  margin-top: 0;
 }
 
 .home-intro {
@@ -36,10 +35,5 @@
 @media (max-width: 640px) {
   .home-page {
     padding-top: 3.2rem;
-  }
-
-  .home-title {
-    max-width: 12ch;
-    font-size: clamp(2.2rem, 11vw, 4.1rem);
   }
 }

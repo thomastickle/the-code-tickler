@@ -24,10 +24,15 @@ describe('Home', () => {
     fixture.detectChanges()
 
     const element: HTMLElement = fixture.nativeElement
+    const title = element.querySelector('h1')
 
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe(
+    expect(title?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       'Practical Engineering for Real-World Software.',
     )
+    expect(title?.querySelector('.site-gradient-text')?.textContent?.trim()).toBe(
+      'for Real-World Software.',
+    )
+    expect(element.querySelector('.home-title-band .site-eyebrow')).toBeNull()
   })
 
   it('renders the introduction copy without a hero image or cards', () => {
