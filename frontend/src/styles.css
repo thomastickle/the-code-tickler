@@ -189,15 +189,6 @@ svg {
   text-transform: uppercase;
 }
 
-.site-eyebrow {
-  display: inline-flex;
-  padding: 0.42rem 0.95rem;
-  border: 1px solid rgba(26, 167, 255, 0.32);
-  border-radius: 0.45rem;
-  background: rgba(0, 120, 255, 0.12);
-  box-shadow: inset 0 0 1rem rgba(26, 167, 255, 0.08);
-}
-
 .site-hero-title {
   max-width: min(100%, 45rem);
   margin: clamp(1.1rem, 2vw, 1.55rem) 0 0;
