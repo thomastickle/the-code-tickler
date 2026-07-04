@@ -31,7 +31,7 @@ describe('Home', () => {
     expect(title?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       'Practical Engineering for Real-World Software.',
     )
-    expect(element.querySelector('app-auto-gradient-title.home-title')).not.toBeNull()
+    expect(element.querySelector('auto-gradient-title.home-title')).not.toBeNull()
   })
 
   it('uses the shared page shell for route margins', () => {

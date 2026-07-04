@@ -2,12 +2,12 @@
 
 This document is the top-level design source of truth for the site. Page-specific
 documents in this directory refine this baseline for individual routes; they should
-not redefine shared theme, shell, header, eyebrow, or reusable primitive behavior
-unless a page intentionally needs an exception.
+not redefine shared theme, shell, `AutoGradientTitle`, eyebrow, or reusable primitive
+behavior unless a page intentionally needs an exception.
 
 ## Design Hierarchy
 
-- `site.md` defines the shared look, theme, layout rhythm, and reusable visual system.
+- `site.md` defines the shared look, theme, layout rhythm, `AutoGradientTitle` behavior, and reusable visual system.
 - `menubar.md`, `theme-switch.md`, and `mobile-nav-drawer.md` define site chrome.
 - Page docs such as `home.md`, `projects.md`, `writing.md`, and `contact.md` define route-specific content, composition, data behavior, and exceptions.
 - When a repeated pattern appears on multiple pages, promote the rule or primitive here instead of copying it into each page doc.
@@ -40,11 +40,12 @@ landing page or a decorative portfolio toy.
 - Body text should use the available page layout width unless a real layout element, panel, rail, or content measure intentionally constrains it.
 - Preserve responsive behavior down to a 320px viewport.
 
-## Shared Header Rules
+## AutoGradientTitle
 
-- Route hero headings should use `app-auto-gradient-title`.
-- The header component is for headings, not body text.
-- On larger screens, route hero headings should take up to roughly 60% of the shared site shell before wrapping.
+- Route headings should import the `AutoGradientTitle` component from `frontend/src/app/components/auto-gradient-title`.
+- Angular templates use the selector `auto-gradient-title`.
+- `AutoGradientTitle` is for headings, not body text.
+- On larger screens, `AutoGradientTitle` should take up to roughly 60% of the shared site shell before wrapping.
 - If a page layout constrains the heading more tightly, the heading should wrap at that narrower available width.
 - On smaller screens, headings can use the full available width.
 - When a heading fits in one line, keep it plain. When it wraps, the measured wrapped tail uses the shared gradient text treatment.

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core'
 import { Router } from '@angular/router'
 
-import { AutoGradientTitle } from '../../components/auto-gradient-title/auto-gradient-title'
+import { AutoGradientTitle } from '../../components/auto-gradient-title'
 import {
   type Project,
   projectSections,
