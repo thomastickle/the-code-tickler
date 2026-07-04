@@ -339,6 +339,10 @@ svg {
   object-fit: contain;
 }
 
+html.app-dark .project-stack-icon[src$='primeng.svg'] {
+  filter: brightness(0) invert(1);
+}
+
 .site-action-link,
 .site-back-link {
   display: inline-flex;
