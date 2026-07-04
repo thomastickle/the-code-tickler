@@ -3,6 +3,8 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { RouterLink } from '@angular/router'
 
+import { AutoGradientTitle } from '../../components/auto-gradient-title/auto-gradient-title'
+
 type ContactTopicId =
   | 'modernization'
   | 'reliability'
@@ -36,7 +38,7 @@ interface ContactTopic {
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [AutoGradientTitle, ReactiveFormsModule, RouterLink],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

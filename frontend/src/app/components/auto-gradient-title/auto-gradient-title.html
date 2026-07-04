@@ -1,0 +1,8 @@
+<h1 #titleElement [id]="titleId()" class="auto-gradient-title site-hero-title">
+  <span>{{ displayTitle().plainText }}</span>
+  @if (displayTitle().gradientText) {
+    <span class="site-gradient-text">{{ displayTitle().gradientText }}</span>
+  }
+</h1>
+
+<span #measureElement class="auto-gradient-title-measure" aria-hidden="true"></span>

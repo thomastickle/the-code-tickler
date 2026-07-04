@@ -20,19 +20,18 @@ describe('Home', () => {
     expect(component).toBeTruthy()
   })
 
-  it('renders the simplified home title', () => {
+  it('renders the home eyebrow and title', () => {
     fixture.detectChanges()
 
     const element: HTMLElement = fixture.nativeElement
+    const eyebrow = element.querySelector('.home-title-band .site-eyebrow')
     const title = element.querySelector('h1')
 
+    expect(eyebrow?.textContent?.trim()).toBe('Home')
     expect(title?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       'Practical Engineering for Real-World Software.',
     )
-    expect(title?.querySelector('.site-gradient-text')?.textContent?.trim()).toBe(
-      'for Real-World Software.',
-    )
-    expect(element.querySelector('.home-title-band .site-eyebrow')).toBeNull()
+    expect(element.querySelector('app-auto-gradient-title.home-title')).not.toBeNull()
   })
 
   it('uses the shared page shell for route margins', () => {
@@ -52,12 +51,13 @@ describe('Home', () => {
     const normalizedText = element.textContent?.replace(/\s+/g, ' ').trim()
 
     expect(normalizedText).toContain(
-      'The Code Tickler is my place for software projects, technical notes, and a clearer view of how I approach systems',
+      'The future is easier to build when you understand what came before it.',
     )
-    expect(normalizedText).toContain('I’m Thomas Tickle — a software engineer and technical lead')
-    expect(normalizedText).toContain('This site is not meant to be a resume pasted onto the web.')
     expect(normalizedText).toContain(
-      'Right now, I’m using this space to collect the projects I’m building',
+      'The Code Tickler is about finding the useful pieces in old systems, proven patterns, strange constraints, modern tools, and half-working ideas',
+    )
+    expect(normalizedText).toContain(
+      'It is practical engineering with a retro-future mindset: understand the machine, keep what still works',
     )
     expect(element.querySelector('.home-intro')).not.toBeNull()
     expect(element.querySelector('img')).toBeNull()
