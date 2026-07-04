@@ -24,10 +24,6 @@
   min-width: 0;
 }
 
-.contact-title {
-  --auto-gradient-title-max-width: min(100%, 60%);
-}
-
 .contact-summary {
   font-size: clamp(1.05rem, 1.5vw, 1.28rem);
 }

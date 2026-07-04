@@ -17,7 +17,6 @@
 }
 
 .projects-title {
-  --auto-gradient-title-max-width: min(100%, 45rem);
   --auto-gradient-title-font-size: clamp(2.55rem, 4.2vw, 4.65rem);
   --auto-gradient-title-line-height: 1.04;
 }
