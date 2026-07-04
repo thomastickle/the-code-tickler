@@ -114,7 +114,7 @@ This directory contains the Angular frontend for The Code Tickler portfolio site
   - `npm run lint`
   - `npm run test:ci`
   - `npm run build:production`
-- For quick local development, `npm start` serves the app at `http://localhost:4200/`.
+- When starting `ng serve` or `npm start` to show frontend work, use ports `4300`-`4399`, trying the likely first available port in that range before falling back elsewhere.
 - Instruction-only edits do not require frontend verification.
 
 ## Deployment Constraints
