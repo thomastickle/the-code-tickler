@@ -20,7 +20,13 @@
       </section>
 
       <section class="projects-filter-panel site-panel" aria-labelledby="project-tags-title">
-        <h2 id="project-tags-title" class="site-section-kicker">Tags</h2>
+        <header class="projects-filter-panel-header">
+          <h2 id="project-tags-title" class="site-section-kicker">Tags</h2>
+          <span class="project-filter-counter">
+            {{ selectedTags().length }}
+            selected
+          </span>
+        </header>
         <div class="project-tag-list" aria-label="Project tags">
           @for (tag of projectTags(); track tag) {
             <button

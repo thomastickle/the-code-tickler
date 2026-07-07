@@ -67,6 +67,7 @@ describe('Projects', () => {
     expect(search?.getAttribute('placeholder')).toBe('Name or tag')
     expect(tags).toEqual(['Angular', 'Cloudflare Pages', 'PrimeNG', 'Tailwind CSS', 'TypeScript'])
     expect(compiled.querySelector('.project-result-count')?.textContent).toContain('1')
+    expect(compiled.querySelector('.project-filter-counter')?.textContent).toContain('0 selected')
     expect(compiled.querySelector('.project-clear-button')?.hasAttribute('disabled')).toBe(true)
   })
 
@@ -108,6 +109,8 @@ describe('Projects', () => {
     fixture.detectChanges()
 
     expect(tagButton?.getAttribute('aria-pressed')).toBe('true')
+    expect(tagButton?.classList.contains('active')).toBe(true)
+    expect(compiled.querySelector('.project-filter-counter')?.textContent).toContain('1 selected')
     expect(
       compiled.querySelector('[aria-label="Open project details for The Code Tickler"]'),
     ).not.toBeNull()
@@ -117,6 +120,8 @@ describe('Projects', () => {
     fixture.detectChanges()
 
     expect(tagButton?.getAttribute('aria-pressed')).toBe('false')
+    expect(tagButton?.classList.contains('active')).toBe(false)
+    expect(compiled.querySelector('.project-filter-counter')?.textContent).toContain('0 selected')
     expect(clearButton?.disabled).toBe(true)
   })
 
