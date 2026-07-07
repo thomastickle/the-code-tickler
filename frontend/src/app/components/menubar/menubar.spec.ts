@@ -112,14 +112,15 @@ describe('Menubar', () => {
     expect(themeSwitch.getAttribute('aria-label')).toBe('Switch to dark mode')
   })
 
-  it('uses a custom filled moon glyph in dark mode', async () => {
+  it('uses an adaptive sun action glyph in dark mode', async () => {
     mediaQuery.setMatches(true)
 
     await createMenubar()
 
     const element: HTMLElement = fixtureElement()
 
-    expect(element.querySelector('.theme-switch-thumb .theme-icon-moon')).not.toBeNull()
+    expect(element.querySelectorAll('.theme-switch .theme-icon-sun')).toHaveLength(1)
+    expect(element.querySelector('.theme-switch .theme-icon-moon')).toBeNull()
   })
 
   it('writes a JSON manual preference when the theme switch changes', async () => {

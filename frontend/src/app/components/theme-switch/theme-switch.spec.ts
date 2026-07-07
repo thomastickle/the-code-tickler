@@ -21,9 +21,11 @@ describe('ThemeSwitch', () => {
     expect(button.getAttribute('aria-checked')).toBe('false')
     expect(button.getAttribute('aria-label')).toBe('Switch to dark mode')
     expect(button.classList).not.toContain('is-checked')
+    expect(button.querySelectorAll('.theme-icon-moon')).toHaveLength(1)
+    expect(button.querySelector('.theme-icon-sun')).toBeNull()
   })
 
-  it('renders the checked state with a custom filled moon glyph', () => {
+  it('renders the checked state with a sun action glyph', () => {
     fixture.componentRef.setInput('checked', true)
     fixture.detectChanges()
 
@@ -32,7 +34,8 @@ describe('ThemeSwitch', () => {
     expect(button.getAttribute('aria-checked')).toBe('true')
     expect(button.getAttribute('aria-label')).toBe('Switch to light mode')
     expect(button.classList).toContain('is-checked')
-    expect(button.querySelector('.theme-switch-thumb .theme-icon-moon')).not.toBeNull()
+    expect(button.querySelectorAll('.theme-icon-sun')).toHaveLength(1)
+    expect(button.querySelector('.theme-icon-moon')).toBeNull()
   })
 
   it('emits the next checked value when clicked', () => {

@@ -1,41 +1,69 @@
 :host {
-  --theme-switch-width: 4.45rem;
-  --theme-switch-height: 2.05rem;
-  --theme-switch-track-bg: #050715;
-  --theme-switch-border-color: rgba(117, 137, 183, 0.54);
-  --theme-switch-edge-accent: radial-gradient(
-    ellipse at 100% 50%,
-    #f0abfc 0%,
-    #a855f7 32%,
-    rgba(79, 70, 229, 0.76) 52%,
-    transparent 72%
+  --theme-switch-size: 2.85rem;
+  --theme-switch-bg: color-mix(in srgb, var(--chrome-bg, rgba(4, 9, 30, 0.76)) 86%, #020617);
+  --theme-switch-border-color: color-mix(
+    in srgb,
+    var(--chrome-line, rgba(125, 211, 252, 0.18)) 74%,
+    var(--p-primary-400, #a78bfa)
   );
-  --theme-switch-thumb-size: 1.58rem;
-  --theme-switch-thumb-gap: 0.27rem;
-  --theme-switch-checked-thumb-bg: #070914;
-  --theme-switch-unchecked-thumb-bg: color-mix(in srgb, var(--p-primary-100, #ede9fe) 62%, #ffffff);
+  --theme-switch-icon-color: #fef3c7;
+  --theme-switch-edge-accent: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.86) 0%,
+    rgba(56, 189, 248, 0.72) 36%,
+    rgba(139, 92, 246, 0.84) 72%,
+    rgba(240, 171, 252, 0.78) 100%
+  );
+  --theme-switch-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.08), 0 0.22rem 0.9rem rgba(34, 211, 238, 0.12),
+    inset 0 0 0.9rem rgba(2, 6, 23, 0.56);
+  --theme-switch-hover-bg: color-mix(
+    in srgb,
+    var(--theme-switch-bg) 82%,
+    var(--p-primary-500, #8b5cf6)
+  );
+  --theme-switch-hover-shadow:
+    0 0 0 1px rgba(125, 211, 252, 0.16), 0 0.28rem 1.05rem rgba(139, 92, 246, 0.2),
+    inset 0 0 0.9rem rgba(34, 211, 238, 0.08);
+  --theme-switch-active-bg: color-mix(in srgb, var(--theme-switch-bg) 76%, #020617);
+  --theme-switch-focus-shadow:
+    0 0 0 3px rgba(34, 211, 238, 0.22), 0 0.28rem 1rem rgba(139, 92, 246, 0.2),
+    inset 0 0 0.9rem rgba(34, 211, 238, 0.1);
+  --theme-switch-moon-cutout: var(--theme-switch-bg);
 
   display: block;
+  flex: 0 0 auto;
   line-height: 0;
 }
 
 .theme-switch {
   position: relative;
-  width: var(--theme-switch-width);
-  height: var(--theme-switch-height);
+  appearance: none;
+  display: grid;
+  width: var(--theme-switch-size);
+  min-width: 2.75rem;
+  height: var(--theme-switch-size);
+  min-height: 2.75rem;
+  place-items: center;
   padding: 0;
   border: 1px solid var(--theme-switch-border-color);
   border-radius: 999px;
-  background: var(--theme-switch-track-bg);
+  background: var(--theme-switch-bg);
+  color: var(--theme-switch-icon-color);
+  box-shadow: var(--theme-switch-shadow);
   cursor: pointer;
-  box-shadow:
-    inset 0 0 0.7rem rgba(2, 4, 17, 0.82),
-    0.14rem 0 0.48rem rgba(168, 85, 247, 0.26);
+  isolation: isolate;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
 }
 
 .theme-switch::before {
   position: absolute;
   inset: -1px;
+  z-index: 0;
   border-radius: inherit;
   padding: 1px;
   background: var(--theme-switch-edge-accent);
@@ -51,25 +79,36 @@
   mask-composite: exclude;
 }
 
-.theme-endpoint {
-  position: absolute;
-  top: 50%;
+.theme-switch:hover {
+  --theme-switch-moon-cutout: var(--theme-switch-hover-bg);
+
+  background: var(--theme-switch-hover-bg);
+  box-shadow: var(--theme-switch-hover-shadow);
+}
+
+.theme-switch:active {
+  --theme-switch-moon-cutout: var(--theme-switch-active-bg);
+
+  background: var(--theme-switch-active-bg);
+  box-shadow:
+    0 0 0 1px rgba(125, 211, 252, 0.12),
+    inset 0 0 1rem rgba(2, 6, 23, 0.66);
+}
+
+.theme-switch:focus-visible {
+  outline: 3px solid rgba(34, 211, 238, 0.42);
+  outline-offset: 3px;
+  box-shadow: var(--theme-switch-focus-shadow);
+}
+
+.theme-switch-icon {
+  position: relative;
+  z-index: 1;
   display: grid;
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.36rem;
+  height: 1.36rem;
   place-items: center;
   pointer-events: none;
-  transform: translateY(-50%);
-}
-
-.theme-endpoint-light {
-  left: 0.6rem;
-  color: rgba(255, 255, 255, 0.46);
-}
-
-.theme-endpoint-dark {
-  right: 0.6rem;
-  color: rgba(255, 255, 255, 0.5);
 }
 
 .theme-icon-moon,
@@ -79,106 +118,81 @@
 
 .theme-icon-sun {
   position: relative;
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 1.12rem;
+  height: 1.12rem;
   border-radius: 999px;
 }
 
 .theme-icon-sun::before {
   position: absolute;
-  inset: 0.26rem;
+  inset: 0.32rem;
   border-radius: inherit;
   background: currentColor;
+  box-shadow: 0 0 0.38rem rgba(254, 243, 199, 0.16);
   content: '';
 }
 
 .theme-icon-sun::after {
   position: absolute;
-  inset: 0.04rem;
+  inset: 0.03rem;
   background: repeating-conic-gradient(currentColor 0deg 10deg, transparent 10deg 45deg);
   content: '';
-  mask: radial-gradient(circle, transparent 0 0.3rem, #000 0.31rem 0.45rem, transparent 0.46rem);
+  mask: radial-gradient(circle, transparent 0 0.37rem, #000 0.38rem 0.55rem, transparent 0.56rem);
 }
 
 .theme-icon-moon {
-  --moon-cutout: var(--theme-switch-track-bg);
+  --moon-cutout: var(--theme-switch-moon-cutout);
 
   position: relative;
-  width: 0.82rem;
-  height: 0.82rem;
+  width: 1rem;
+  height: 1rem;
   overflow: hidden;
   border-radius: 999px;
   background: currentColor;
+  box-shadow: 0 0 0.34rem rgba(125, 211, 252, 0.08);
   transform: rotate(-18deg);
 }
 
 .theme-icon-moon::after {
   position: absolute;
-  top: 0.02rem;
-  right: -0.18rem;
-  width: 0.8rem;
-  height: 0.8rem;
+  top: 0.03rem;
+  right: -0.23rem;
+  width: 0.96rem;
+  height: 0.96rem;
   border-radius: inherit;
   background: var(--moon-cutout);
   content: '';
 }
 
-.theme-switch-thumb {
-  position: absolute;
-  top: 50%;
-  display: grid;
-  width: var(--theme-switch-thumb-size);
-  height: var(--theme-switch-thumb-size);
-  place-items: center;
-  border-radius: 999px;
-  background: var(--theme-switch-unchecked-thumb-bg);
-  color: var(--p-primary-700, #6d28d9);
-  box-shadow: 0 0.12rem 0.32rem rgba(0, 0, 0, 0.34);
-  transform: translate(var(--theme-switch-thumb-gap), -50%);
-  transition: transform 180ms ease;
+.theme-switch.is-checked {
+  --theme-switch-icon-color: #fde68a;
 }
 
-.theme-switch-thumb .theme-icon-sun,
-.theme-switch-thumb .theme-icon-moon {
-  width: 0.98rem;
-  height: 0.98rem;
-}
-
-.theme-switch-thumb .theme-icon-moon {
-  --moon-cutout: var(--theme-switch-checked-thumb-bg);
-}
-
-.theme-switch-thumb .theme-icon-moon::after {
-  top: 0.02rem;
-  right: -0.22rem;
-  width: 0.94rem;
-  height: 0.94rem;
-}
-
-.theme-switch.is-checked .theme-switch-thumb {
-  background: var(--theme-switch-checked-thumb-bg);
-  color: #ffffff;
-  transform: translate(
-    calc(
-      var(--theme-switch-width) - var(--theme-switch-thumb-size) - var(--theme-switch-thumb-gap)
-    ),
-    -50%
+:host-context(.app-light) {
+  --theme-switch-bg: color-mix(in srgb, var(--chrome-bg, rgba(255, 255, 255, 0.84)) 88%, #ffffff);
+  --theme-switch-border-color: color-mix(in srgb, #0f172a 16%, var(--p-primary-500, #8b5cf6));
+  --theme-switch-icon-color: color-mix(in srgb, #0f172a 64%, var(--p-primary-700, #6d28d9));
+  --theme-switch-edge-accent: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.28) 0%,
+    rgba(8, 145, 178, 0.56) 38%,
+    rgba(79, 70, 229, 0.66) 72%,
+    rgba(126, 34, 206, 0.58) 100%
   );
+  --theme-switch-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.72), 0 0.18rem 0.72rem rgba(15, 23, 42, 0.08),
+    inset 0 0 0.72rem rgba(124, 58, 237, 0.06);
+  --theme-switch-hover-bg: color-mix(in srgb, var(--theme-switch-bg) 84%, #eef2ff);
+  --theme-switch-hover-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.82), 0 0.22rem 0.86rem rgba(79, 70, 229, 0.14),
+    inset 0 0 0.78rem rgba(14, 165, 233, 0.08);
+  --theme-switch-active-bg: color-mix(in srgb, var(--theme-switch-bg) 76%, #e0e7ff);
+  --theme-switch-focus-shadow:
+    0 0 0 3px rgba(109, 40, 217, 0.18), 0 0.22rem 0.86rem rgba(79, 70, 229, 0.14),
+    inset 0 0 0.78rem rgba(14, 165, 233, 0.08);
+  --theme-switch-moon-cutout: var(--theme-switch-bg);
 }
 
-@media (max-width: 520px) {
-  :host {
-    --theme-switch-width: 4.2rem;
-    --theme-switch-height: 2rem;
-    --theme-switch-thumb-size: 1.52rem;
-    --theme-switch-thumb-gap: 0.23rem;
-  }
-
-  .theme-endpoint-light {
-    left: 0.4rem;
-  }
-
-  .theme-endpoint-dark {
-    right: 0.4rem;
-  }
+:host-context(.app-light) .theme-switch:focus-visible {
+  outline-color: rgba(109, 40, 217, 0.42);
 }
