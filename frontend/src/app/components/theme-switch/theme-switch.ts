@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core'
 
 /**
- * Reusable dark/light mode switch.
+ * Reusable adaptive dark/light mode button.
  *
  * This is a controlled component: callers own the selected state through
  * `checked` and react to user interaction through `checkedChange`.
@@ -15,9 +15,10 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
  * />
  * ```
  *
- * `checked === true` represents the right-side dark-mode state. The component
- * intentionally avoids PrimeNG and icon-font dependencies so it can be copied
- * into other Angular projects with only its template and stylesheet.
+ * `checked === true` represents dark mode being active. The component
+ * intentionally avoids PrimeNG and icon-font dependencies so the round
+ * CSS-drawn icon button can be copied into other Angular projects with only
+ * its template and stylesheet.
  */
 @Component({
   selector: 'app-theme-switch',
@@ -26,7 +27,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeSwitch {
-  /** Whether the right-side dark-mode state is selected. */
+  /** Whether dark mode is active. */
   readonly checked = input(false)
 
   /** Emits the next selected state when the user activates the switch. */

@@ -1,6 +1,6 @@
 # Theme Switch
 
-`ThemeSwitch` is the reusable dark/light toggle used by the menubar. It is intentionally independent of PrimeNG and PrimeIcons so it can be copied into another Angular project with minimal dependencies.
+`ThemeSwitch` is the reusable round adaptive dark/light button used by the menubar. It is intentionally independent of PrimeNG and PrimeIcons so it can be copied into another Angular project with minimal dependencies.
 
 ## Location
 
@@ -9,7 +9,7 @@
 
 ## API
 
-- `[checked]`: boolean. `true` means the right-side/dark-mode state is selected.
+- `[checked]`: boolean. `true` means dark mode is active.
 - `(checkedChange)`: emits the next boolean value when the user toggles the switch.
 - `[checkedActionLabel]`: accessible action label used when `checked` is `true`; defaults to `Switch to light mode`.
 - `[uncheckedActionLabel]`: accessible action label used when `checked` is `false`; defaults to `Switch to dark mode`.
@@ -40,25 +40,26 @@ protected setDarkMode(isDark: boolean): void {
 
 ## Visual Contract
 
-- Light/off sits on the left; dark/on sits on the right.
-- The outer pill uses a crisp blue-gray border around the full toggle, with violet/pink accent concentrated on the right curve.
-- Render the right-edge accent as a separate masked ring layer, not as the same background layer as the track fill. This keeps the curved edges cleaner and closer to the sample.
-- The moving thumb stays matte and does not glow.
+- The control is a circular native `button` with `role="switch"`, stable dimensions, and no slider track, endpoint icons, or moving thumb.
+- The visual convention is adaptive and action-oriented: unchecked/light mode shows a moon to indicate switching to dark mode; checked/dark mode shows a sun to indicate switching to light mode.
+- The button should be at least `2.75rem` by `2.75rem` at supported viewport widths and should currently align with the menubar mobile menu button target (`2.85rem` square).
+- Use a quiet glass background, thin border, and masked circular edge accent that matches the menubar's cyan/purple neon edge without adding layout-shifting effects.
 - Sun and moon are CSS shapes, not icon-font glyphs.
 - The moon is a filled crescent with the bright arc on the left and the cutout opening toward the upper-right.
+- Hover, active, and focus-visible states may change color, shadow, or transform subtly, but must not change width, height, padding, border width, or neighboring layout.
 
 ## Styling
 
 Tune the component through CSS custom properties on `app-theme-switch` rather than editing component internals first. Important variables include:
 
-- `--theme-switch-width`
-- `--theme-switch-height`
+- `--theme-switch-size`
+- `--theme-switch-bg`
 - `--theme-switch-border-color`
+- `--theme-switch-icon-color`
 - `--theme-switch-edge-accent`
-- `--theme-switch-track-bg`
-- `--theme-switch-thumb-size`
-- `--theme-switch-thumb-gap`
-- `--theme-switch-checked-thumb-bg`
-- `--theme-switch-unchecked-thumb-bg`
+- `--theme-switch-shadow`
+- `--theme-switch-hover-bg`
+- `--theme-switch-focus-shadow`
+- `--theme-switch-moon-cutout`
 
 If the component is copied into another project, preserve the native `button role="switch"` behavior and the `checked` / `checkedChange` controlled API.
