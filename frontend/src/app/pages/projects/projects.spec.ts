@@ -57,6 +57,69 @@ describe('Projects', () => {
     )
   })
 
+  it('renders a project filter sidebar with search and tag controls', () => {
+    const search = compiled.querySelector<HTMLInputElement>('input[name="project-search"]')
+    const tags = Array.from(compiled.querySelectorAll('.project-tag-button')).map((tag) =>
+      tag.textContent?.trim(),
+    )
+
+    expect(compiled.querySelector('.projects-sidebar')).not.toBeNull()
+    expect(search?.getAttribute('placeholder')).toBe('Name or tag')
+    expect(tags).toEqual(['Angular', 'Cloudflare Pages', 'PrimeNG', 'Tailwind CSS', 'TypeScript'])
+    expect(compiled.querySelector('.project-result-count')?.textContent).toContain('1')
+    expect(compiled.querySelector('.project-clear-button')?.hasAttribute('disabled')).toBe(true)
+  })
+
+  it('filters projects by free-form project name or tag search', () => {
+    const search = compiled.querySelector<HTMLInputElement>('input[name="project-search"]')
+
+    expect(search).not.toBeNull()
+
+    search!.value = 'Cloudflare'
+    search!.dispatchEvent(new Event('input', { bubbles: true }))
+    fixture.detectChanges()
+
+    expect(
+      compiled.querySelector('[aria-label="Open project details for The Code Tickler"]'),
+    ).not.toBeNull()
+    expect(compiled.querySelector('.project-result-count')?.textContent).toContain('1')
+
+    search!.value = 'React'
+    search!.dispatchEvent(new Event('input', { bubbles: true }))
+    fixture.detectChanges()
+
+    expect(
+      compiled.querySelector('[aria-label="Open project details for The Code Tickler"]'),
+    ).toBeNull()
+    expect(compiled.querySelector('.project-result-count')?.textContent).toContain('0')
+    expect(compiled.textContent).toContain('No projects match the current filters in this section.')
+  })
+
+  it('filters projects by selected tags and clears filters', () => {
+    const tagButton = Array.from(
+      compiled.querySelectorAll<HTMLButtonElement>('.project-tag-button'),
+    ).find((button) => button.textContent?.includes('PrimeNG'))
+    const clearButton = compiled.querySelector<HTMLButtonElement>('.project-clear-button')
+
+    expect(tagButton).not.toBeUndefined()
+    expect(clearButton).not.toBeNull()
+
+    tagButton!.click()
+    fixture.detectChanges()
+
+    expect(tagButton?.getAttribute('aria-pressed')).toBe('true')
+    expect(
+      compiled.querySelector('[aria-label="Open project details for The Code Tickler"]'),
+    ).not.toBeNull()
+    expect(clearButton?.disabled).toBe(false)
+
+    clearButton!.click()
+    fixture.detectChanges()
+
+    expect(tagButton?.getAttribute('aria-pressed')).toBe('false')
+    expect(clearButton?.disabled).toBe(true)
+  })
+
   it('shows The Code Tickler under the active section eyebrow', () => {
     const sections = Array.from(compiled.querySelectorAll('.projects-section'))
     const activeSection = sections.find((section) => section.textContent?.includes('Active'))

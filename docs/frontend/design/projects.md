@@ -19,10 +19,14 @@
 ## Layout
 
 - Desktop:
+  - Use a left sidebar similar to `/writing` for project filters.
+  - Sidebar filters include a free-form text search for project name or stack tag and tag buttons sourced from real project stack values.
   - Hero area with eyebrow, large gradient title, summary copy, and a vertical unboxed stat stack. Each stat row uses three columns: icon, number, then short label.
   - Group projects by Active, Maintained, and Legacy sections.
   - Use dense glass cards for listed projects with icon, status/section label, summary, optional impact, stack tags with technology logos, links, and detail cue.
 - Tablet/mobile:
+  - Main project content should appear before the sidebar so the page title remains first.
+  - The filter sidebar stacks below the main content.
   - Stack the hero and keep the stat group as vertical rows so the title area does not compete with card-like metric blocks.
   - Project sections and cards become single-column.
   - Preserve keyboard-accessible card navigation and accessible external links.
@@ -39,6 +43,8 @@
 - Use native Angular markup and the shared primitives in `frontend/src/styles.css` for cards, chips, buttons, panels, and hero treatments. Avoid PrimeNG generated DOM on projects/detail surfaces where it fights the native glass look.
 - Keep page CSS focused on route-specific layout and sizing. Push reusable look-and-feel into the highest reasonable shared CSS layer.
 - Keep class names page-prefixed for route-specific layout (`projects-*`, `project-*`) and use global `site-*` classes for shared visual primitives.
+- Do not tighten the shared `AutoGradientTitle` line-height for the projects title. Let the component's normal heading line-height typeset descenders cleanly instead of adding clipping-prone overrides or padding hacks.
+- Project filtering should remain local and data-driven until a larger content model exists. Search should match project names and real stack tag values; tag buttons should be generated from real project stack values.
 - Technology stack chips may use local production SVGs under `frontend/src/assets/tech-icons/` for real stack values only; keep the text label visible and treat icons as decorative.
 - Current mapped stack logos are Angular, TypeScript, PrimeNG, Tailwind CSS, and Cloudflare Pages.
 - PrimeIcons are acceptable for project-page content icons.
