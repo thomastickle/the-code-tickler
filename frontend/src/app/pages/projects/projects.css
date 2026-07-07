@@ -19,6 +19,31 @@
   padding: 1rem;
 }
 
+.projects-filter-panel-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-filter-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.45rem;
+  padding: 0 0.48rem;
+  border: 1px solid rgba(199, 172, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(4, 13, 38, 0.44);
+  color: var(--site-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .project-search-field {
   display: grid;
   gap: 0.45rem;
@@ -64,18 +89,32 @@
     border-color 160ms ease,
     box-shadow 160ms ease,
     color 160ms ease,
-    background 160ms ease;
+    background 160ms ease,
+    filter 160ms ease;
 }
 
-.project-tag-button.active,
-.project-tag-button:hover,
-.project-tag-button:focus-visible {
+.project-tag-button:hover:not(.active),
+.project-tag-button:focus-visible:not(.active) {
   border-color: rgba(156, 77, 255, 0.66);
   background: linear-gradient(145deg, rgba(156, 77, 255, 0.22), rgba(26, 167, 255, 0.08));
   box-shadow:
     0 0 0.8rem rgba(156, 77, 255, 0.16),
     inset 0 0 0.9rem rgba(156, 77, 255, 0.08);
   color: var(--site-text);
+}
+
+.project-tag-button.active {
+  border-color: rgba(199, 172, 255, 0.76);
+  background: var(--site-action-gradient);
+  color: #ffffff;
+  box-shadow:
+    0 0 1rem rgba(156, 77, 255, 0.28),
+    inset 0 0 1rem rgba(255, 255, 255, 0.12);
+}
+
+.project-tag-button.active:hover,
+.project-tag-button.active:focus-visible {
+  filter: brightness(1.08);
 }
 
 .project-result-count {
@@ -307,6 +346,10 @@
 
 :host-context(.app-light) .project-clear-button {
   background: rgba(255, 255, 255, 0.78);
+}
+
+:host-context(.app-light) .project-filter-counter {
+  background: rgba(255, 255, 255, 0.74);
 }
 
 @media (max-width: 1120px) {
