@@ -20,6 +20,7 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+.air/
 
 # Visual Studio Code
 .vscode/*
@@ -47,3 +48,4 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 *.iml
+.air
